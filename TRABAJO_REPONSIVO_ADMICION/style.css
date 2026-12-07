@@ -1,0 +1,261 @@
+
+html{
+    scroll-behavior: smooth;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  
+}
+
+body {
+    
+  width: 100%;
+  font-family: Arial,  sans-serif;
+    font-size: 1rem;
+   
+}
+
+
+.contenedor {
+    display: grid;
+    max-width: 1100px;
+    min-width: 600px;
+    overflow-x: auto;
+    margin: 0 auto;
+    padding: 1rem;
+    gap: 20px;
+    
+    grid-template-columns: 120px 1fr 1fr  ;
+    grid-template-areas: 
+        " logo titulo titulo  "
+        "menu menu menu"
+        "titulo2 titulo2  titulo2 "
+        "carreras carreras carreras  "
+        "carreras carreras carreras "
+        "porque porque porque"
+        "admicion admicion admicion"
+        "contacto contacto contacto"
+        "pie   pie       pie";
+}
+.logo{
+    grid-area: logo;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+   
+}
+.logo img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+
+}
+.a{
+    background-color: black;
+    color: white;
+    border-radius: 15px;
+}
+
+
+
+.titulo {
+    grid-area: titulo;
+    background: black;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px 15px;
+    font-size: clamp(1.4rem, 3vw, 2.2rem);
+    letter-spacing: 1.5px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(29, 78, 216, 0.25);
+}
+
+
+.menu { 
+    grid-area: menu;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    background-color:black;
+    padding: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    align-self: center;
+    
+}
+
+.menu a {
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: all 0.25s ease;
+}
+
+.menu a:hover {
+    background-color: white;
+    color:black;
+    padding-left: 20px;
+}
+
+
+.titulo2 {
+    grid-area: titulo2;
+    background-color: #ffffff;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 12px;
+    border-left: 6px solid black;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.titulo2 h2 {
+    color: black;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.titulo2 p {
+    color:black;
+    font-size: 1.1rem;
+    
+}
+
+.carreras {
+    grid-area: carreras;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(240px, 1fr));
+    justify-content: center;
+    gap: 20px;
+}
+
+.tarjeta{
+    background-color: black;
+    border-radius: 14px;
+    color: black;
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: 180px auto; 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;   
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(29, 78, 216, 0.18);
+}
+
+.tarjeta img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.tarjeta:hover img {
+    transform: scale(1.05);
+}
+
+.tarjeta h3 {
+    padding: 18px 15px;
+    text-align: center;
+    font-size: 1.05rem;
+    color: #0f172a;
+    background-color: #ffffff;
+    align-self: center;
+}
+
+
+.pie {
+    grid-area: pie;
+    background-color: black;
+    color: #94a3b8;
+    text-align: center;
+    padding: 20px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+.porque{
+    grid-area: porque;
+    color: black;
+    font-size: 1.5rem;
+    text-align: start;
+
+    
+}
+.contacto{
+  
+    grid-area: contacto;
+    color: black;
+    font-size: 1.5rem;
+    padding: 1rem;
+}
+.admicion{
+    grid-area: admicion;
+    color: black;
+    font-size: 1.5rem;
+
+}
+
+@media(max-width: 1024px){
+    .contenedor{
+        max-width: 100%;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+        "logo titulo"
+        "menu menu "
+        "titulo2 titulo2"
+        "carreras carreras"
+        "porque porque"
+        "admicion admicion"
+        "contacto contacto"
+        "pie pie" ;
+    }
+
+    .carreras{
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+@media(max-width: 600px){
+    .contenedor{
+        max-width: 100%;
+        padding: 10px;
+        gap: 12px;
+        grid-template-columns: 1fr;
+        grid-template-areas: 
+        "logo"
+        "titulo"
+        "menu"
+        "titulo2"
+        "carreras"
+        "porque"
+        "admicion"
+        "contacto"
+        "pie"
+        ;
+    }
+    .logo img{
+        width: 60px;
+        height: 60px;
+    }
+    .menu{
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+
+    }
+    .carreras{
+        grid-template-columns: 1fr;
+    }
+    .titulo h1{
+        font-size: 1.5rem;
+    }
+}
+
+
